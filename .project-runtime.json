@@ -1,0 +1,24 @@
+{
+  "language": "JavaScript (ES Modules)",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "find src -type f -name '*.js' -print0 | xargs -0 -n 1 node --check",
+  "start_command": "python3 -m http.server 18754 --bind 127.0.0.1",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "section",
+      "command": "node --input-type=module -e 'import assert from '\\''node:assert/strict'\\''; import {drawAssembly} from '\\''./src/render/drawing.js'\\''; import {pickPart} from '\\''./src/render/pick.js'\\''; import {journalAssembly} from '\\''./src/geo/assembly.js'\\''; import {changeVisibility} from '\\''./src/view/studio-state.js'\\''; const parts=journalAssembly(); const options={axis:\"z\",offset:0,reversed:false,view:\"top\",zoom:1,pan:[0,0],separation:0,selected:null,hidden:new Set(),edgeStyle:\"visible\",section:true}; const draw=(changes={})=>drawAssembly(parts,{...options,...changes},320,220); const a=draw(); const h=a.statistics.find(s=>s.id===\"housing\"); assert.equal(h.loops,2); assert(h.area>0); assert(draw({offset:500}).statistics.every(s=>s.area===0))'"
+    },
+    {
+      "workflow_id": "pick",
+      "command": "node --input-type=module -e 'import assert from '\\''node:assert/strict'\\''; import {drawAssembly} from '\\''./src/render/drawing.js'\\''; import {pickPart} from '\\''./src/render/pick.js'\\''; import {journalAssembly} from '\\''./src/geo/assembly.js'\\''; import {changeVisibility} from '\\''./src/view/studio-state.js'\\''; const parts=journalAssembly(); const options={axis:\"z\",offset:0,reversed:false,view:\"top\",zoom:1,pan:[0,0],separation:0,selected:null,hidden:new Set(),edgeStyle:\"visible\",section:true}; const draw=(changes={})=>drawAssembly(parts,{...options,...changes},320,220); assert.equal(pickPart(draw().frame,parts,160,110),\"pin\"); changeVisibility(options,\"pin\",true); const a=draw(); assert(!a.statistics.some(s=>s.id===\"pin\")); assert.notEqual(pickPart(a.frame,parts,160,110),\"pin\"); assert.equal(pickPart(a.frame,parts,0,0),null)'"
+    },
+    {
+      "workflow_id": "sheet",
+      "command": "node --input-type=module -e 'import assert from '\\''node:assert/strict'\\''; import {drawAssembly} from '\\''./src/render/drawing.js'\\''; import {pickPart} from '\\''./src/render/pick.js'\\''; import {journalAssembly} from '\\''./src/geo/assembly.js'\\''; import {changeVisibility} from '\\''./src/view/studio-state.js'\\''; const parts=journalAssembly(); const options={axis:\"z\",offset:0,reversed:false,view:\"top\",zoom:1,pan:[0,0],separation:0,selected:null,hidden:new Set(),edgeStyle:\"visible\",section:true}; const draw=(changes={})=>drawAssembly(parts,{...options,...changes},320,220); const a=draw(); const b=draw({edgeStyle:\"dashed\"}); assert.deepEqual(a.statistics,b.statistics); const c=draw({separation:1,view:\"iso\"}); assert.notDeepEqual(a.frame,c.frame); assert(draw({section:false}).statistics.every(s=>s.area===0))'"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "name": "剖装阅图台",
+  "project_shape": "frontend",
+  "entry": "index.html",
+  "modules": [
+    {
+      "id": "assembly",
+      "name": "零件及闭合网格",
+      "files": [
+        "src/geo/assembly.js",
+        "src/geo/box.js",
+        "src/geo/tube.js"
+      ]
+    },
+    {
+      "id": "transform",
+      "name": "实例位置及空间向量",
+      "files": [
+        "src/geo/transform.js",
+        "src/geo/vector.js",
+        "src/geo/plane.js"
+      ]
+    },
+    {
+      "id": "clip",
+      "name": "裁切、面法向与特征边",
+      "files": [
+        "src/geo/clip-edge.js",
+        "src/geo/clip-face.js",
+        "src/geo/cut-part.js",
+        "src/geo/face-normal.js",
+        "src/geo/features.js"
+      ]
+    },
+    {
+      "id": "loops",
+      "name": "切线组环与净面积",
+      "files": [
+        "src/geo/area.js",
+        "src/geo/cut-loops.js"
+      ]
+    },
+    {
+      "id": "project",
+      "name": "正交投影、填充和样式",
+      "files": [
+        "src/render/camera.js",
+        "src/render/face-fill.js",
+        "src/render/spans.js",
+        "src/render/appearance.js"
+      ]
+    },
+    {
+      "id": "depth",
+      "name": "深度、线段和拾取",
+      "files": [
+        "src/render/buffer.js",
+        "src/render/line-raster.js",
+        "src/render/pick.js"
+      ]
+    },
+    {
+      "id": "paper",
+      "name": "画稿、标尺与导出",
+      "files": [
+        "src/render/drawing.js",
+        "src/view/canvas-export.js",
+        "src/view/draw-surface.js",
+        "src/view/scale.js",
+        "src/view/section-report.js"
+      ]
+    },
+    {
+      "id": "interface",
+      "name": "视图调度和控制",
+      "files": [
+        "src/app.js",
+        "src/view/controls.js",
+        "src/view/part-list.js",
+        "src/view/pointer.js",
+        "src/view/studio-state.js",
+        "src/view/view-queue.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "section",
+      "name": "闭环剖切与面积读数",
+      "entry": "开启 Z 剖并正对剖位查看",
+      "success": "空心法兰座显示两环及非零净面积",
+      "failure": "剖到网格外时不伪造截面",
+      "module_ids": [
+        "assembly",
+        "transform",
+        "clip",
+        "loops",
+        "project",
+        "paper"
+      ],
+      "steps": [
+        "开启 Z 剖并正对剖位查看",
+        "空心法兰座显示两环及非零净面积"
+      ],
+      "verification": ".project-runtime.json → workflow_checks → section",
+      "invariant": "外环与内孔应共同参与净面积和封口"
+    },
+    {
+      "id": "pick",
+      "name": "深度拾取与显隐",
+      "entry": "点击图纸中心，隐藏所选件",
+      "success": "中心选中定位轴，隐藏后不允许再选它",
+      "failure": "空背景不产生伪零件",
+      "module_ids": [
+        "assembly",
+        "clip",
+        "project",
+        "depth",
+        "paper",
+        "interface"
+      ],
+      "steps": [
+        "点击图纸中心，隐藏所选件",
+        "中心选中定位轴，隐藏后不允许再选它"
+      ],
+      "verification": ".project-runtime.json → workflow_checks → pick",
+      "invariant": "拾取应与深度可见性一致，不由隐藏线接管"
+    },
+    {
+      "id": "sheet",
+      "name": "分解、遮挡线与图纸",
+      "entry": "切换线型或分解倍率，再导出 PNG",
+      "success": "投影有变化，但读数和画稿用同一装配状态",
+      "failure": "关闭剖切使用普通投影，不保留旧面积",
+      "module_ids": [
+        "assembly",
+        "transform",
+        "clip",
+        "project",
+        "depth",
+        "paper",
+        "interface"
+      ],
+      "steps": [
+        "切换线型或分解倍率，再导出 PNG",
+        "投影有变化，但读数和画稿用同一装配状态"
+      ],
+      "verification": ".project-runtime.json → workflow_checks → sheet",
+      "invariant": "只改线型不应改几何读数；分解引起的视图变化应重算"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "scheduling",
+      "resource_lifecycle",
+      "snapshot_consistency",
+      "export_freeze",
+      "policy_rules"
+    ]
+  }
+}

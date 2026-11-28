@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>剖装阅图台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><span class="symbol" aria-hidden="true">◩</span><h1>剖装阅图台</h1><button id="export" type="button"><span aria-hidden="true">↓</span> 导出 PNG</button></header>
+  <main>
+    <form id="controls" aria-label="图纸控制">
+      <label>装配体<select name="assembly"></select></label>
+      <label>投影<select name="view"><option value="iso">轴测</option><option value="front">正视</option><option value="top">俯视</option><option value="side">侧视</option></select></label>
+      <label>遮挡线<select name="edgeStyle"><option value="visible">不显示</option><option value="dashed">虚线</option></select></label>
+      <label class="check"><input type="checkbox" name="section" checked> 启用剖面</label>
+      <label>剖轴<select name="axis"><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select></label>
+      <label class="range">剖位 <output data-field="offset" data-unit=" mm"></output><input type="range" name="offset" min="-84" max="84" step="0.5" value="0"></label>
+      <label class="check"><input type="checkbox" name="reversed"> 反向</label>
+      <label class="range">分解倍率 <output data-field="separation"></output><input type="range" name="separation" min="0" max="1.5" step="0.05" value="0"></label>
+      <label class="range">图纸缩放 <output data-field="zoom" data-unit="×"></output><input type="range" name="zoom" min="0.5" max="2.8" step="0.05" value="1"></label>
+      <button id="recenter" type="button" title="回到图纸中心" aria-label="回到图纸中心">⌖</button>
+    </form>
+    <div class="drawing">
+      <section aria-label="剖视图" class="sheet">
+        <canvas id="sheet" width="1024" height="664" aria-label="装配投影与剖面"></canvas>
+        <output id="report" aria-live="polite"></output>
+      </section>
+      <aside>
+        <h2>零件与显示</h2>
+        <ul id="parts"></ul>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
