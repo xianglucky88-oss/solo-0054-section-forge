@@ -7,9 +7,21 @@ export function camera(view,width,height,zoom,pan=[0,0]) {
   const right = unit(cross(Math.abs(forward[2])>.999 ? [0,1,0] : [0,0,1],forward));
   const up = cross(forward,right);
   const scale = Math.min(width,height)/185*zoom;
-  return {forward,scale, project(v) {
-    return [width/2+pan[0]+scale*dot(v,right),height/2+pan[1]-scale*dot(v,up),dot(v,forward)];
-  }};
+  const centerX = width/2+pan[0], centerY = height/2+pan[1];
+  return {forward,right,up,scale,width,height,pan,centerX,centerY,
+    project(v) {
+      return [centerX+scale*dot(v,right),centerY-scale*dot(v,up),dot(v,forward)];
+    },
+    // 画布像素中心 (sx,sy) 对应的正交视线：P(t)=origin+t*forward，且深度即 t。
+    // 圆件近看模式以像素中心为取样位置，渲染与拾取共用这一条视线。
+    ray(sx,sy) {
+      const a = (sx-centerX)/scale;
+      const b = (centerY-sy)/scale;
+      return {
+        origin:[a*right[0]+b*up[0],a*right[1]+b*up[1],a*right[2]+b*up[2]],
+        dir:forward,
+      };
+    }};
 }
 
 export function planeDepth(coords) {

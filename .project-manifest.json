@@ -47,7 +47,8 @@
         "src/render/camera.js",
         "src/render/face-fill.js",
         "src/render/spans.js",
-        "src/render/appearance.js"
+        "src/render/appearance.js",
+        "src/render/round-close.js"
       ]
     },
     {

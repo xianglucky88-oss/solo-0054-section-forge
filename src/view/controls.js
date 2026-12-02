@@ -7,7 +7,7 @@ export function wireControls(form, onEdit, onAssembly) {
   function read() {
     const options = {};
     for (const key of ['axis','view','edgeStyle']) options[key] = fields.namedItem(key).value;
-    for (const key of ['reversed','section']) options[key] = fields.namedItem(key).checked;
+    for (const key of ['reversed','section','roundClose']) options[key] = fields.namedItem(key).checked;
     for (const key of ['offset','zoom','separation']) options[key] = +fields.namedItem(key).value;
     return options;
   }

@@ -19,5 +19,11 @@ export function tube([cx,cy], start, end, outer, inner, n) {
       faces.push([2*n,j,i],[2*n+1,i+n,j+n]);
     }
   }
-  return {vertices,faces};
+  // 理想圆件描述：与三角网格同一份原始外径、孔径和端面位置，供圆件近看模式做解析成图。
+  // 网格本身（含段数 n 与相位）仍继续用于剖切环与面积计算，二者互不替代。
+  const round = Object.freeze({
+    kind:'z-round', cx, cy, z0:start, z1:end,
+    outer, inner: inner || 0, segments:n,
+  });
+  return {vertices,faces,round};
 }

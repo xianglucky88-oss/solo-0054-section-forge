@@ -13,6 +13,7 @@
       <label>装配体<select name="assembly"></select></label>
       <label>投影<select name="view"><option value="iso">轴测</option><option value="front">正视</option><option value="top">俯视</option><option value="side">侧视</option></select></label>
       <label>遮挡线<select name="edgeStyle"><option value="visible">不显示</option><option value="dashed">虚线</option></select></label>
+      <label class="check" title="开启后，内置圆管、圆环与实心轴按原始外径、孔径和端面位置显示为理想圆件，侧壁平顺受光；检测底座等非圆件仍用网格画法。关闭即恢复原三角网格画法与点选。"><input type="checkbox" name="roundClose" checked> 圆件近看</label>
       <label class="check"><input type="checkbox" name="section" checked> 启用剖面</label>
       <label>剖轴<select name="axis"><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select></label>
       <label class="range">剖位 <output data-field="offset" data-unit=" mm"></output><input type="range" name="offset" min="-84" max="84" step="0.5" value="0"></label>
