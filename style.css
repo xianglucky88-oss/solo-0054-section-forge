@@ -25,6 +25,7 @@ button, select { background: #243237; color: inherit; border: 1px solid #50636b;
 button { cursor: pointer; }
 button:hover { border-color: var(--highlight); }
 #export { margin-left: auto; color: #1e2527; background: var(--highlight); border-color: var(--highlight); font-weight: 650; }
+#exportSvg { color: var(--highlight); background: #243237; border-color: var(--highlight); font-weight: 650; }
 main { max-width: 1322px; margin: auto; padding: 14px 16px 24px; }
 form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 15px; border-bottom: 1px solid var(--line); padding: 0 0 12px; }
 label { color: var(--ink); display: inline-flex; align-items: center; gap: 5px; }

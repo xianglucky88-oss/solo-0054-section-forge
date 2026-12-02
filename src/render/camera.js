@@ -1,17 +1,18 @@
-import {cross,dot,mul,sub,unit} from '../geo/vector.js';
+import {cross,dot,mul,sub} from '../geo/vector.js';
+import {metricCamera} from './metric-camera.js';
 
-const directions = {iso:[1.4,-2,1.2],front:[0,-1,0],top:[0,0,1],side:[1,0,0]};
-
+// 屏幕相机：在毫米取景上叠加图纸缩放和平移，投影输出仍带毫米深度 z。
 export function camera(view,width,height,zoom,pan=[0,0]) {
-  const forward = unit(directions[view] ?? directions.iso);
-  const right = unit(cross(Math.abs(forward[2])>.999 ? [0,1,0] : [0,0,1],forward));
-  const up = cross(forward,right);
+  const metric = metricCamera(view);
   const scale = Math.min(width,height)/185*zoom;
-  return {forward,scale, project(v) {
-    return [width/2+pan[0]+scale*dot(v,right),height/2+pan[1]-scale*dot(v,up),dot(v,forward)];
-  }};
+  return {forward:metric.forward,right:metric.right,up:metric.up,scale,metric,
+    project(v) {
+      const [x,y,z] = metric.project(v);
+      return [width/2+pan[0]+scale*x,height/2+pan[1]-scale*y,z];
+    }};
 }
 
+// 由屏幕投影多边形反解其在视线深度上的仿射关系，深度单位为毫米。
 export function planeDepth(coords) {
   const root = coords[0];
   for (let i=1;i+1<coords.length;i++) {

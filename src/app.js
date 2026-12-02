@@ -7,6 +7,7 @@ import {drawPartList,markSelection} from './view/part-list.js';
 import {sectionReport} from './view/section-report.js';
 import {paintSurface} from './view/draw-surface.js';
 import {downloadCanvas} from './view/canvas-export.js';
+import {downloadSvg} from './view/svg-export.js';
 import {frameQueue} from './view/view-queue.js';
 
 const $ = id => document.getElementById(id);
@@ -54,6 +55,10 @@ $('export').onclick = async () => {
   queue.flush();
   try {await downloadCanvas(canvas,`${studio.id}-${controls.read().view}`);}
   catch (error) {$('report').textContent=error.message;}
+};
+$('exportSvg').onclick = () => {
+  queue.flush();
+  downloadSvg(displayed.linework,displayed.framing,`${studio.id}-${controls.read().view}`);
 };
 list();
 controls.change();
