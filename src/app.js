@@ -2,7 +2,7 @@ import {drawAssembly} from './render/drawing.js';
 import {pickPart} from './render/pick.js';
 import {wireControls} from './view/controls.js';
 import {connectPointer} from './view/pointer.js';
-import {createStudio,changeVisibility} from './view/studio-state.js';
+import {createStudio,changeVisibility,changeGhost,clearGhost} from './view/studio-state.js';
 import {drawPartList,markSelection} from './view/part-list.js';
 import {sectionReport} from './view/section-report.js';
 import {paintSurface} from './view/draw-surface.js';
@@ -38,18 +38,26 @@ function list() {
   drawPartList($('parts'),studio.parts,studio,select,(id,hidden)=> {
     changeVisibility(studio,id,hidden);
     queue.schedule();
+  },(id,ghost)=> {
+    changeGhost(studio,id,ghost);
+    queue.schedule();
   });
 }
 
 connectPointer(canvas,{pan(dx,dy) {
   studio.pan = studio.pan.map((v,i)=>Math.max(-500,Math.min(500,v+(i ? dy : dx))));
   queue.schedule();
-},pick(x,y) {
+},pick(x,y,shift) {
   queue.flush();
-  select(pickPart(displayed.frame,studio.parts,x,y));
+  select(pickPart(displayed.frame,studio.parts,x,y,shift));
 }});
 
 $('recenter').onclick = () => {studio.pan=[0,0];queue.schedule();};
+$('clearGhost').onclick = () => {
+  clearGhost(studio);
+  list();
+  queue.flush();
+};
 $('export').onclick = async () => {
   queue.flush();
   try {await downloadCanvas(canvas,`${studio.id}-${controls.read().view}`);}

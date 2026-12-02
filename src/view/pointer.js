@@ -8,7 +8,7 @@ export function connectPointer(canvas,{pan,pick}) {
   canvas.onpointerdown = e => {
     if (e.button !== 0 || target) return;
     canvas.setPointerCapture(e.pointerId);
-    target = {id:e.pointerId, start:pixel(canvas,e), previous:pixel(canvas,e), moved:false};
+    target = {id:e.pointerId, start:pixel(canvas,e), previous:pixel(canvas,e), moved:false, shift:e.shiftKey};
   };
   canvas.onpointermove = e => {
     if (!target || target.id!==e.pointerId) return;
@@ -20,7 +20,7 @@ export function connectPointer(canvas,{pan,pick}) {
   };
   canvas.onpointerup = e => {
     if (!target || target.id!==e.pointerId) return;
-    if (!target.moved) pick(...pixel(canvas,e));
+    if (!target.moved) pick(...pixel(canvas,e),target.shift);
     target = null;
   };
   canvas.onlostpointercapture = () => {target=null;};
