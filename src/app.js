@@ -21,10 +21,25 @@ const controls = wireControls($('controls'),()=>queue.schedule(),id=> {
   queue.flush();
 });
 
+function sheetTitle(options) {
+  if (!options.section) return views[options.view];
+  if (options.planeMode === 'points') {
+    const f = v => Number(v).toFixed(1);
+    return `${views[options.view]} / 斜剖 P1(${options.p1.map(f).join(',')})`;
+  }
+  return `${views[options.view]} / ${options.axis.toUpperCase()}=${options.offset} mm`;
+}
+
 function render() {
   const options = {...studio,...controls.read()};
-  displayed = drawAssembly(studio.parts, options,canvas.width,canvas.height);
-  paintSurface(canvas,displayed,`${views[options.view]}${options.section ? ` / ${options.axis.toUpperCase()}=${options.offset} mm` : ''}`);
+  try {
+    displayed = drawAssembly(studio.parts, options,canvas.width,canvas.height);
+  } catch (error) {
+    // 三点非法时不替换上一张有效剖图：保留旧帧与旧读数，仅给出提示。
+    $('planeStatus').textContent = error.message;
+    return;
+  }
+  paintSurface(canvas,displayed,sheetTitle(options));
   sectionReport($('report'),displayed.statistics,studio.parts.find(p=>p.id===studio.selected),options.section);
 }
 

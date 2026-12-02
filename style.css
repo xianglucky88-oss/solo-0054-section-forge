@@ -32,6 +32,15 @@ label { color: var(--ink); display: inline-flex; align-items: center; gap: 5px; 
 .range output { min-width: 45px; text-align: right; color: var(--highlight); font: 12px monospace; }
 input { accent-color: var(--highlight); }
 input[type=range] { grid-column: 1/-1; margin: 0; width: 100%; }
+.point-plane {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  border: 1px solid var(--line); border-radius: 5px; margin: 0; padding: 7px 10px;
+}
+.point-plane.inactive { opacity: .45; }
+.point-plane legend { padding: 0 5px; color: var(--ink); font-size: 12px; }
+.point { gap: 4px; }
+.point input { width: 56px; background: #1d292d; color: inherit; border: 1px solid #50636b; border-radius: 4px; padding: 4px; font: 12px monospace; }
+#planeStatus { color: var(--highlight); font: 12px monospace; min-width: 180px; }
 .drawing { display: grid; grid-template-columns: minmax(0,1fr) 196px; align-items: start; gap: 16px; }
 .sheet { min-width: 0; }
 canvas { display: block; width: 100%; touch-action: none; border: 1px solid var(--line); border-top: none; cursor: crosshair; }
